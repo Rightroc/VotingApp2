@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="16dp"
+    android:background="?android:attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Candidate Photo -->
+    <ImageView
+        android:id="@+id/ivCandidatePhoto"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:scaleType="centerCrop"
+        android:src="@android:drawable/ic_menu_gallery"
+        android:contentDescription="Candidate photo"
+        android:layout_marginEnd="16dp"
+        android:background="@android:drawable/editbox_background"/> <!-- Use system background -->
+
+    <!-- Candidate Details -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvCandidateName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Candidate Name"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="4dp">
+
+            <TextView
+                android:id="@+id/tvCandidateParty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Political Party"
+                android:textSize="14sp"
+                android:textColor="@android:color/darker_gray"
+                android:layout_marginEnd="8dp"/>
+
+            <!-- Party Flag -->
+            <ImageView
+                android:id="@+id/ivPartyFlag"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:scaleType="fitCenter"
+                android:src="@android:drawable/star_big_on"
+                android:contentDescription="Party flag"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

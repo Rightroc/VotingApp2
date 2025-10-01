@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="20dp"
+    android:background="@color/white">
+
+    <!-- ✅ Only ONE direct child -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Loading ProgressBar -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="100dp"
+            android:visibility="gone"/>
+
+        <!-- Shimmer Loading Layout -->
+        <com.facebook.shimmer.ShimmerFrameLayout
+            android:id="@+id/shimmerLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone">
+
+            <include layout="@layout/layout_shimmer_candidate" />
+
+        </com.facebook.shimmer.ShimmerFrameLayout>
+
+        <!-- Actual Content Layout -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/contentLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="visible">
+
+            <!-- Your existing content here -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_marginBottom="20dp">
+
+                <!-- Voting Logo Header -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:layout_marginBottom="20dp">
+
+                    <!-- Logo -->
+                    <ImageView
+                        android:id="@+id/appLogo"
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/app_logo"
+                        android:contentDescription="App Logo"
+                        android:layout_marginBottom="12dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="NIGERIA ELECTORAL SYSTEM"
+                        android:textStyle="bold"
+                        android:textColor="@color/purple_700"
+                        android:autoSizeTextType="uniform"
+                        android:autoSizeMinTextSize="10sp"
+                        android:autoSizeMaxTextSize="18sp"
+                        android:autoSizeStepGranularity="2sp"
+                        android:ellipsize="end"
+                        android:singleLine="true"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Secure • Transparent • Democratic"
+                        android:textColor="@color/black"
+                        android:autoSizeTextType="uniform"
+                        android:autoSizeMinTextSize="8sp"
+                        android:autoSizeMaxTextSize="14sp"
+                        android:autoSizeStepGranularity="2sp"
+                        android:ellipsize="end"
+                        android:singleLine="true"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <!-- Header -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Candidate Profile"
+                        android:textStyle="bold"
+                        android:textColor="@color/purple_700"
+                        android:layout_marginBottom="30dp"
+                        android:autoSizeTextType="uniform"
+                        android:autoSizeMinTextSize="14sp"
+                        android:autoSizeMaxTextSize="22sp"
+                        android:autoSizeStepGranularity="2sp"
+                        android:ellipsize="end"
+                        android:singleLine="true"/>
+
+                    <!-- Candidate Info Card -->
+
+                    <!-- Instructions -->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/rounded_card"
+                        android:elevation="4dp"
+                        android:orientation="vertical"
+                        android:padding="25dp">
+
+                        <!-- Candidate Name -->
+                        <TextView
+                            android:id="@+id/tvCandidateName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginBottom="10dp"
+                            android:autoSizeMaxTextSize="24sp"
+                            android:autoSizeMinTextSize="12sp"
+                            android:autoSizeStepGranularity="2sp"
+                            android:autoSizeTextType="uniform"
+                            android:ellipsize="end"
+                            android:singleLine="true"
+                            android:text="Candidate Name"
+                            android:textColor="@color/black"
+                            android:textStyle="bold" />
+
+                        <!-- Party Logo -->
+
+                        <!-- Candidate Party -->
+
+                        <!-- Candidate Photo -->
+
+                        <!-- Candidate Party with Logo - FIXED POSITIONING -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_gravity="center"
+                            android:layout_marginBottom="20dp">
+
+                            <!-- Party Name -->
+                            <TextView
+                                android:id="@+id/tvCandidateParty"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Political Party"
+                                android:textColor="@color/purple_700"
+                                android:autoSizeTextType="uniform"
+                                android:autoSizeMinTextSize="10sp"
+                                android:autoSizeMaxTextSize="18sp"
+                                android:autoSizeStepGranularity="2sp"
+                                android:ellipsize="end"
+                                android:singleLine="true"/>
+
+                            <!-- Party Logo -->
+                            <ImageView
+                                android:id="@+id/ivPartyLogo"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:scaleType="fitCenter"
+                                android:contentDescription="Party logo"
+                                android:layout_marginEnd="8dp"/>
+
+                        </LinearLayout>
+
+                        <ImageView
+                            android:id="@+id/ivCandidatePhoto"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginBottom="20dp"
+                            android:adjustViewBounds="true"
+                            android:contentDescription="Candidate photo"
+                            android:maxWidth="150dp"
+                            android:maxHeight="150dp"
+                            android:scaleType="fitCenter" />
+
+                        <!-- Candidate Bio -->
+                        <TextView
+                            android:id="@+id/tvCandidateBio"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="30dp"
+                            android:autoSizeMaxTextSize="16sp"
+                            android:autoSizeMinTextSize="10sp"
+                            android:autoSizeStepGranularity="2sp"
+                            android:autoSizeTextType="uniform"
+                            android:ellipsize="end"
+                            android:gravity="center"
+                            android:lineSpacingMultiplier="1.2"
+                            android:maxLines="5"
+                            android:text="Candidate biography will appear here..."
+                            android:textColor="@color/black" />
+
+                        <!-- Candidate Manifesto -->
+                        <TextView
+                            android:id="@+id/tvCandidateManifestoLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="6dp"
+                            android:gravity="center"
+                            android:text="Manifesto"
+                            android:textColor="@color/purple_700"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvCandidateManifesto"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="30dp"
+                            android:gravity="start"
+                            android:lineSpacingMultiplier="1.3"
+                            android:maxLines="8"
+                            android:scrollbars="vertical"
+                            android:text="Candidate manifesto will appear here..."
+                            android:textColor="@color/black" />
+
+
+                        <!-- Vote Button -->
+                        <Button
+                            android:id="@+id/btnVote"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:autoSizeMaxTextSize="18sp"
+                            android:autoSizeMinTextSize="12sp"
+                            android:autoSizeStepGranularity="2sp"
+                            android:autoSizeTextType="uniform"
+                            android:backgroundTint="@color/purple_500"
+                            android:text="VOTE FOR THIS CANDIDATE"
+                            android:textColor="@color/white"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Review the candidate profile before voting"
+                        android:textColor="@color/black"
+                        android:layout_marginTop="20dp"
+                        android:autoSizeTextType="uniform"
+                        android:autoSizeMinTextSize="10sp"
+                        android:autoSizeMaxTextSize="16sp"
+                        android:autoSizeStepGranularity="2sp"
+                        android:ellipsize="end"
+                        android:singleLine="true"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</ScrollView>
